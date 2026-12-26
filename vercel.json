@@ -1,5 +1,10 @@
 {
   "rewrites": [
     { "source": "/", "destination": "/kairos.html" }
+  ],
+  "redirects": [
+    { "source": "/portfolio", "destination": "https://kairos-website-silk.vercel.app/", "permanent": false },
+    { "source": "/p/:code", "destination": "https://kairos-website-silk.vercel.app/p/:code/", "permanent": false },
+    { "source": "/p/:code/", "destination": "https://kairos-website-silk.vercel.app/p/:code/", "permanent": false }
   ]
 }
