@@ -1,10 +1,22 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/kairos.html" }
+    { "source": "/", "destination": "/kairos.html" },
+    { "source": "/portfolio", "destination": "https://kairos-website-silk.vercel.app/" },
+    { "source": "/p/:code/", "destination": "https://kairos-website-silk.vercel.app/p/:code/" },
+    { "source": "/p/:code/:file", "destination": "https://kairos-website-silk.vercel.app/p/:code/:file" },
+    { "source": "/favicon.svg", "destination": "https://kairos-website-silk.vercel.app/favicon.svg" }
   ],
   "redirects": [
-    { "source": "/portfolio", "destination": "https://kairos-website-silk.vercel.app/", "permanent": false },
-    { "source": "/p/:code", "destination": "https://kairos-website-silk.vercel.app/p/:code/", "permanent": false },
-    { "source": "/p/:code/", "destination": "https://kairos-website-silk.vercel.app/p/:code/", "permanent": false }
+    { "source": "/portfolio/", "destination": "/portfolio", "permanent": false },
+    { "source": "/p/:code", "destination": "/p/:code/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(portfolio|p/.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    }
   ]
 }
